@@ -1,3 +1,4 @@
 .vercel
 output
 node_modules
+.gh-config
