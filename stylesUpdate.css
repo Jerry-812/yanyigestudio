@@ -1,0 +1,415 @@
+@charset "UTF-8";
+
+:root {
+  --paper: #fff;
+  --ink: #1a1a1a;
+  --text: #666;
+  --muted: #999;
+  --line: #ccc;
+  --soft-line: #e8e3dc;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--text);
+}
+
+body,
+body * {
+  box-sizing: border-box;
+  font-family: Garamond, "Adobe Garamond Pro", "Hoefler Text", "Times New Roman", serif;
+  letter-spacing: 0;
+}
+
+a,
+a:active,
+a:visited {
+  color: var(--muted);
+  text-decoration: none;
+  transition: opacity 200ms ease-in, color 200ms ease-in;
+}
+
+a:hover {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+p {
+  margin: 0;
+  white-space: normal;
+}
+
+.container {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.site-nav {
+  position: sticky;
+  top: 40px;
+  flex: 0 0 400px;
+  width: 400px;
+  height: calc(100vh - 40px);
+  margin: 40px 0 0 40px;
+  overflow: hidden;
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+body.ready .site-nav {
+  opacity: 1;
+}
+
+header {
+  width: 225px;
+  height: auto;
+  padding: 0;
+  margin: 15px auto;
+  border-bottom: 1px solid var(--line);
+  font-variant: small-caps;
+}
+
+header h1 {
+  width: 300px;
+  display: block;
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+header h1 a,
+header h1 a:visited,
+header h1 a:active,
+header h1 a:hover {
+  color: #111 !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+header span {
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.LeftMainColumn {
+  display: inline-block;
+  width: 128px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #333;
+  font-size: 15px;
+  font-weight: normal;
+  font-variant: small-caps;
+  line-height: 18px;
+  text-align: right;
+  vertical-align: top;
+}
+
+.LeftMainColumn a,
+.LeftMainColumn a:visited {
+  color: #333;
+}
+
+.LeftMainColumn a:hover {
+  color: #333;
+  text-decoration: underline;
+}
+
+.LeftMainColumn li.active a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.IndexMain {
+  display: block;
+  margin-bottom: 1.5em;
+}
+
+.RightMainColumn {
+  display: inline-block;
+  min-width: 240px;
+  margin: 1px 0 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 100;
+  line-height: 16px;
+  vertical-align: top;
+}
+
+.RightMainColumn.items {
+  max-height: calc(100vh - 90px);
+  margin: -94px 0 0 4px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.RightMainColumn.items.objects {
+  padding-top: 18px;
+}
+
+.RightMainColumn.items.video {
+  padding-top: 36px;
+}
+
+.RightMainColumn.items.public {
+  padding-top: 54px;
+}
+
+.RightMainColumn a,
+.RightMainColumn a:visited {
+  color: var(--muted);
+  font-style: italic;
+  font-weight: 100;
+}
+
+.RightMainColumn a:hover,
+.RightMainColumn li.active a {
+  color: #333;
+}
+
+.dates {
+  color: var(--muted);
+  font-size: 0.7em;
+  font-style: italic;
+}
+
+.content {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  width: 800px;
+  padding: 20px 10px 80px;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+body.ready .content {
+  opacity: 1;
+}
+
+.subnav {
+  display: inline-flex;
+  position: relative;
+  top: 0;
+  width: inherit;
+  min-width: 540px;
+  padding: 2em 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.subnav .LeftMainColumn {
+  display: inline-flex;
+  width: 100%;
+  padding-top: 10px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  text-align: left;
+  text-transform: lowercase;
+}
+
+.project-title {
+  width: 100%;
+  flex-grow: 2;
+  padding-right: 5px;
+  color: var(--ink);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.project-dates {
+  width: 100%;
+  flex-grow: 2;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.location,
+.venue {
+  width: 100%;
+  flex-grow: 2;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 15px;
+  font-style: italic;
+}
+
+article {
+  position: relative;
+  display: inline-flex;
+  padding-bottom: 4em;
+  flex-wrap: wrap;
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+article.index {
+  display: inline-flex;
+  width: 580px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.work-thumb {
+  display: block;
+  width: 30%;
+  height: 150px;
+  margin: 0.5em;
+  overflow: hidden;
+  background: #f2eee7;
+}
+
+.work-thumb:hover {
+  opacity: 0.65;
+}
+
+.media-block,
+.text-block,
+.blank-block {
+  width: 580px;
+  align-items: flex-start;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.blank-block {
+  display: block;
+  min-height: 420px;
+}
+
+.text-block p {
+  width: 100%;
+  padding: 0 60px 20px 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: justify;
+}
+
+.text-block p strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+@media (max-width: 920px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .site-nav {
+    position: static;
+    width: calc(100% - 40px);
+    height: auto;
+    flex-basis: auto;
+    margin: 28px 20px 0;
+    overflow: visible;
+  }
+
+  header {
+    width: 300px;
+    margin: 15px 0;
+  }
+
+  header h1 {
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .LeftMainColumn {
+    width: 35%;
+    font-size: 26px;
+    line-height: 32px;
+    text-align: left;
+  }
+
+  .RightMainColumn {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  .RightMainColumn.items,
+  .RightMainColumn.items.objects,
+  .RightMainColumn.items.video,
+  .RightMainColumn.items.public {
+    display: block;
+    max-height: none;
+    margin: 22px 0 0;
+    padding-top: 0;
+    overflow: visible;
+  }
+
+  .content {
+    width: 100%;
+    padding: 0 20px 60px;
+  }
+
+  .subnav {
+    width: 100%;
+    min-width: 0;
+  }
+
+  article.index,
+  .media-block,
+  .text-block,
+  .blank-block {
+    width: 100%;
+    max-width: 580px;
+  }
+
+  .blank-block {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 560px) {
+  header {
+    width: 255px;
+  }
+
+  header h1 {
+    width: 255px;
+    font-size: 19px;
+  }
+
+  .LeftMainColumn {
+    width: 50%;
+    font-size: 21px;
+    line-height: 27px;
+  }
+
+  .RightMainColumn {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .work-thumb {
+    width: calc(50% - 1em);
+    height: 128px;
+  }
+
+  .text-block p {
+    padding-right: 0;
+    font-size: 17px;
+    text-align: left;
+  }
+}
